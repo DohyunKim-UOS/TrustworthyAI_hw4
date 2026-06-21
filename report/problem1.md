@@ -17,3 +17,19 @@ alpha-beta-CROWN uses YAML configuration files to specify model path, dataset, v
 ## Difference from Marabou
 
 Marabou generally uses SMT-style constraints and explicit input/output specifications, while alpha-beta-CROWN mainly uses YAML-based configuration and bound propagation / branch-and-bound.
+
+총 100개 verification instance 실행
+
+Verified / Safe: 50개
+- safe: 22개
+- safe-incomplete: 28개
+
+Falsified / Unsafe: 40개
+- unsafe-pgd: 40개
+
+Timeout / Unknown: 10개
+- unknown: 10개
+
+Final verified acc: 50.0%
+Mean time for all instances: 17.1283 seconds
+Max time: 132.4846 seconds
