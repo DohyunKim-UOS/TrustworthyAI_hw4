@@ -1,0 +1,30 @@
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[3.16925859, 2.60500145, 2.51977682, 1.04225230, 2.96555710, 0.98579383,
+         0.13199389, 5.25953531, 1.71206892]], device='cuda:0')
+Total number of violation:  0
+Processing batch 1/1...
+
+  0%|          | 0/100 [00:00<?, ?it/s]
+  1%|          | 1/100 [00:00<00:00, 102.06it/s]
+pgd early stop
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[ 2.71483588,  2.04589200,  2.16240120,  0.74752349,  2.54551601,
+          0.61886382, -0.48989725,  4.73101902,  1.19388616]], device='cuda:0')
+Total number of violation:  1
+Attack finished in 0.0161 seconds.
+PGD attack succeeded!
+
+Checking and Saving Counterexample in check_and_save_cex
+
+verified_status unsafe-pgd
+verified_success True
+Result: unsafe-pgd in 0.0528 seconds
+############# Summary #############
+Final verified acc: 40.0% (total 20 examples)
+Problem instances count: 20 , total verified (safe/unsat): 8 , total falsified (unsafe/sat): 12 , timeout: 0
+mean time for ALL instances (total 20):0.36138701250946614, max time: 1.0914080142974854
+mean time for verified SAFE instances(total 8): 0.6846499145030975, max time: 0.8096930980682373
+mean time for verified (SAFE + UNSAFE) instances (total 20): 0.3613871932029724, max time: 1.0914080142974854
+mean time for verified UNSAFE instances (total 12): 0.14587871233622232, max time: 1.0914080142974854
+unsafe-pgd (total 12), index: [0, 1, 3, 4, 6, 7, 8, 10, 12, 14, 17, 19]
+safe-incomplete (total 8), index: [2, 5, 9, 11, 13, 15, 16, 18]
