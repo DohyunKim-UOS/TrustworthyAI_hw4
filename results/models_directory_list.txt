@@ -1,0 +1,15 @@
+complete_verifier/models
+complete_verifier/models/bab_attack
+complete_verifier/models/cifar10_resnet
+complete_verifier/models/crown-ibp
+complete_verifier/models/custom_op
+complete_verifier/models/custom_specs
+complete_verifier/models/eran
+complete_verifier/models/l2_norm
+complete_verifier/models/marabou_cifar10
+complete_verifier/models/non_relu
+complete_verifier/models/oval
+complete_verifier/models/sdp
+complete_verifier/models/toy
+complete_verifier/models/vnncomp22
+complete_verifier/models/vnncomp22/cifar100
