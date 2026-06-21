@@ -1,4 +1,5 @@
 tools/alpha-beta-CROWN/
+data/
 __pycache__/
 *.pyc
 .venv/
