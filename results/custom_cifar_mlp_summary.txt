@@ -1,13 +1,3 @@
-layer /9 start_node /12 using full alpha [2, 9, 1, 12] with unstable size None total_size 9 output_shape 9
-layer /11 using sparse-features alpha with shape [7]; unstable size 7; total size 64 ([1, 64])
-layer /11 start_node /12 using full alpha [2, 9, 1, 7] with unstable size None total_size 9 output_shape 9
-Optimizable variables initialized.
-initial CROWN bounds (first 10 items): [2.9674034118652344, 4.116474151611328, 8.524324417114258, 6.966379165649414, 6.961822986602783, 9.402935028076172, 6.84109354019165, 9.022130966186523, 5.306976318359375]
-Verified with initial CROWN!
-verified with init bound!
-Result: safe-incomplete in 0.7892 seconds
-
- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% idx: 19, vnnlib ID: 19 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Finished vnnlib processing in 0.003695 seconds
 Attack parameters: initialization=uniform, steps=100, restarts=30, alpha=0.004026263952255249, GAMA=False
 PGD attack margin (first 2 examples and 10 specs):
