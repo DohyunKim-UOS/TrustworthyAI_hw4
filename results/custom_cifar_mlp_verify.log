@@ -1,0 +1,983 @@
+/home/dh/tai/tools/alpha-beta-CROWN/.venv/lib/python3.11/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+INFO     20:17:37     [tensor_storage.py:70] Hugepage enabled for branch-and-bound domains.
+Configurations:
+
+general:
+  device: cuda
+  seed: 100
+  conv_mode: patches
+  deterministic: false
+  double_fp: false
+  loss_reduction_func: sum
+  sparse_alpha: true
+  sparse_interm: true
+  save_adv_example: false
+  verify_onnxruntime_output: false
+  eval_adv_example: false
+  onnx_adv_example: false
+  show_adv_example: false
+  precompile_jit: false
+  reset_seed_after_precompile: false
+  prepare_only: false
+  complete_verifier: bab
+  enable_incomplete_verification: true
+  csv_name: null
+  results_file: out.txt
+  root_path: ''
+  deterministic_opt: false
+  graph_optimizer: 'Customized("custom_graph_optimizer", "default_optimizer")'
+  buffer_has_batchdim: false
+  save_output: false
+  output_file: out.pkl
+  return_optimized_model: false
+  store_all_specs_on_cpu: false
+  adhoc_tuning: null
+model:
+  name: custom_cifar_mlp
+  path: models/custom_cifar_mlp/custom_cifar_mlp.pth
+  onnx_path: null
+  onnx_path_prefix: ''
+  cache_onnx_conversion: false
+  debug_onnx: false
+  onnx_quirks: null
+  input_shape: null
+  onnx_loader: default_onnx_and_vnnlib_loader
+  onnx_optimization_flags: []
+  onnx_vnnlib_joint_optimization_flags: none
+  check_optimized: false
+  flatten_final_output: false
+  optimize_graph: null
+  with_jacobian: false
+  bound_opts: null
+data:
+  start: 0
+  end: 20
+  select_instance: null
+  num_outputs: 10
+  mean: [0.4914, 0.4822, 0.4465]
+  std: [0.2471, 0.2435, 0.2616]
+  pkl_path: null
+  dataset: CIFAR
+  data_filter_path: null
+  data_idx_file: null
+specification:
+  type: lp
+  robustness_type: verified-acc
+  norm: .inf
+  epsilon: 0.00392156862745098
+  epsilon_min: 0.0
+  vnnlib_path: null
+  vnnlib_path_prefix: ''
+  shrink_eps: null
+  rhs_offset: null
+solver:
+  batch_size: 2048
+  auto_enlarge_batch_size: true
+  batched_crown_auto_enlarge_max_vram_ratio: 0.9
+  min_batch_size_ratio: 0.1
+  use_float64_in_last_iteration: false
+  early_stop_patience: 10
+  start_save_best: 0.5
+  bound_prop_method: alpha-crown
+  init_bound_prop_method: same
+  prune_after_crown: true
+  optimize_disjuncts_separately: false
+  build_batch_size: 1000000
+  skip_with_refined_bound: true
+  forward_before_compute_bounds: false
+  crown:
+    batch_size: 1000000000
+    max_crown_size: 1000000000
+    activation_bound_option: adaptive
+    compare_crown_with_ibp: false
+  alpha-crown:
+    alpha: true
+    lr_alpha: 0.1
+    iteration: 100
+    share_alphas: false
+    lr_decay: 0.98
+    full_conv_alpha: true
+    max_coeff_mul: .inf
+    matmul_share_alphas: false
+    disable_optimization: []
+    max_time: 1.0
+    alpha_dtype: float16
+    input_split_alpha_iteration: 5
+    input_split_lr_alpha: 0.05
+  invprop:
+    apply_output_constraints_to: []
+    tighten_input_bounds: false
+    best_of_oc_and_no_oc: false
+    directly_optimize: []
+    oc_lr: 0.1
+    share_gammas: false
+  beta-crown:
+    lr_alpha: 0.01
+    lr_beta: 0.05
+    lr_decay: 0.98
+    optimizer: adam
+    iteration: 20
+    beta: true
+    beta_warmup: true
+    enable_opt_interm_bounds: false
+    all_node_split_LP: false
+  forward:
+    refine: false
+    max_dim: 10000
+    reset_threshold: 1.0
+  mip:
+    unstable_neuron_threshold: 0
+    parallel_solvers: null
+    solver_threads: 1
+    refine_neuron_timeout: 15
+    refine_neuron_time_percentage: 0.8
+    early_stop: true
+    adv_warmup: true
+    mip_solver: gurobi
+    skip_unsafe: false
+    topk_filter: 1.0
+    sliding_window: -1
+    extra_constraint: false
+    refine_neuron_timeout_increasement: 0
+    timeout_neuron_percentage: 0.3
+    remaining_timeout_threshold: 1
+    remove_unstable_neurons: false
+    formulation: mip
+    output_cut: false
+bab:
+  max_domains: .inf
+  decision_thresh: 0
+  timeout: 60
+  timeout_scale: 1
+  max_iterations: -1
+  override_timeout: null
+  get_upper_bound: false
+  pruning_in_iteration: true
+  pruning_in_iteration_ratio: 0.2
+  sort_targets: false
+  batched_domain_list: true
+  optimized_interm: ''
+  interm_transfer: true
+  recompute_interm: false
+  sort_domain_interval: -1
+  tree_traversal: depth_first
+  hugetensor_allocator: true
+  cut:
+    enabled: false
+    cuts_path: null
+    bab_cut: false
+    lp_cut: false
+    lr: 0.01
+    lr_decay: 1.0
+    iteration: 100
+    bab_iteration: -1
+    early_stop_patience: -1
+    lr_beta: 0.02
+    number_cuts: 50
+    topk_cuts_in_filter: 1000
+    batch_size_primal: 100
+    max_num: 1000000000
+    patches_cut: false
+    cplex_cuts: false
+    cplex_cuts_wait: 0
+    cplex_cuts_revpickup: true
+    cut_reference_bounds: true
+    fix_intermediate_bounds: false
+    manual_cuts: null
+    record_cplex_cut_to: null
+    read_cplex_cut_from: null
+    biccos:
+      enabled: false
+      auto_param: true
+      constraint_strengthening: true
+      drop_ratio: 0.5
+      max_infer_iter: 20
+      max_domain: 10000.0
+      heuristic: neuron_influence_score
+      save_cuts: false
+      multi_tree_branching:
+        enabled: false
+        restore_best_tree: true
+        keep_n_best_domains: 50
+        target_batch_size: 200
+        iterations: 3
+  clip_n_verify:
+    rearrange_constraints: false
+    alpha_crown: false
+    prune: false
+    final_layer: false
+    clip_input_domain:
+      enabled: false
+      clip_type: relaxed
+      clip_neuron_selection_type: ratio
+      clip_neuron_selection_value: -1.0
+      clip_iterations: 1
+      clip_calculate_volume_metrics: false
+    clip_interm_domain:
+      enabled: false
+      with_input: false
+      clip_in_alpha_crown: false
+      topk_objective: 20
+  branching:
+    method: kfsb
+    candidates: 3
+    reduceop: min
+    enable_intermediate_bound_opt: false
+    branching_input_and_activation: false
+    branching_input_and_activation_order: [input, relu]
+    branching_input_iterations: 30
+    branching_relu_iterations: 50
+    save_visited_domains_to: ''
+    nonlinear_split:
+      method: bbps
+      disable: false
+      branching_point_method: uniform
+      num_branches: 2
+      filter: false
+      filter_beta: false
+      filter_clamp: false
+      filter_batch_size: 10000
+      filter_iterations: 25
+      relu_only: false
+      loose_tanh_threshold: null
+      branching_point:
+        db_path: branching_points.pt
+        num_iterations: 1000
+        batch_size: 1000000
+        range_l: -5.0
+        range_u: 5.0
+        log_interval: 100
+        step_size_1d: 0.01
+        step_size: 0.2
+    input_split:
+      split_hint: null
+      enable: false
+      reorder_bab: false
+      input_dim_threshold: 20
+      adv_check: 0
+      split_partitions: 2
+      sb_margin_weight: 1.0
+      sb_sum: false
+      sb_primary_spec: null
+      bf_backup_thresh: -1
+      bf_rhs_offset: 0
+      bf_iters: 1000000000.0
+      bf_batch_size: 100000
+      bf_zero_crossing_score: false
+      touch_zero_score: 0
+      ibp_enhancement: true
+      compare_with_old_bounds: true
+      update_rhs_with_attack: false
+      sb_coeff_thresh: 0.001
+      sort_index: null
+      sort_descending: true
+      show_progress: false
+      presplit_domains: null
+      skip_getting_worst_domain: false
+  branching_decision_precompute:
+    enable: true
+  attack:
+    enabled: false
+    beam_candidates: 8
+    beam_depth: 7
+    max_dive_fix_ratio: 0.8
+    min_local_free_ratio: 0.2
+    mip_start_iteration: 5
+    mip_timeout: 30.0
+    adv_pool_threshold: null
+    refined_mip_attacker: false
+    refined_batch_size: null
+attack:
+  general_attack: true
+  pgd_order: before
+  pgd_steps: 100
+  pgd_restarts: 30
+  pgd_batch_size: 100000000
+  pgd_early_stop: true
+  pgd_lr_decay: 0.99
+  pgd_alpha: auto
+  pgd_alpha_scale: false
+  pgd_loss_mode: null
+  pgd_restart_when_stuck: false
+  enable_mip_attack: false
+  adv_saver: default_adv_saver
+  adv_verifier: default_adv_verifier
+  early_stop_condition: default_early_stop_condition
+  adv_example_finalizer: default_adv_example_finalizer
+  pgd_loss: default_pgd_loss
+  cex_path: ./test_cex.txt
+  attack_mode: PGD
+  attack_tolerance: 0.0
+  attack_func: attack_with_general_specs
+  gama_lambda: 10.0
+  gama_decay: 0.9
+  input_split:
+    pgd_steps: 100
+    pgd_restarts: 30
+    pgd_alpha: auto
+  input_split_check_adv:
+    enabled: auto
+    pgd_steps: 5
+    pgd_restarts: 5
+    pgd_alpha: auto
+    max_num_domains: 10
+debug:
+  view_model: false
+  lp_test: null
+  rescale_vnnlib_ptb: null
+  test_optimized_bounds: false
+  test_optimized_bounds_after_n_iterations: 0
+  print_verbose_decisions: false
+  biccos_mip_sanity_check: false
+  sanity_check: 0
+  z_split_enabled: false
+  save_minimal_config: null
+  save_minimal_config_omit_keys: []
+solving:
+  solving_mode: false
+  obj_index: 0
+
+Experiments at Sun Jun 21 20:17:37 2026 on oem-WS-C621E-SAGE-Series
+CustomCIFARMLP(
+  (net): Sequential(
+    (0): Flatten(start_dim=1, end_dim=-1)
+    (1): Linear(in_features=3072, out_features=128, bias=True)
+    (2): ReLU()
+    (3): Linear(in_features=128, out_features=64, bias=True)
+    (4): ReLU()
+    (5): Linear(in_features=64, out_features=10, bias=True)
+  )
+)
+Parameters:
+  net.1.weight: shape torch.Size([128, 3072])
+  net.1.bias: shape torch.Size([128])
+  net.3.weight: shape torch.Size([64, 128])
+  net.3.bias: shape torch.Size([64])
+  net.5.weight: shape torch.Size([10, 64])
+  net.5.bias: shape torch.Size([10])
+Trying generic MNIST/CIFAR data loader.
+/home/dh/tai/tools/alpha-beta-CROWN/complete_verifier/specifications.py:342: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  x_range_list = torch.Tensor(x_range_list).to(dtype=dtype, device=device).view(input_shape + [2])
+Internal results will be saved to out.txt.
+
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% idx: 0, vnnlib ID: 0 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Finished vnnlib processing in 0.363861 seconds
+Attack parameters: initialization=uniform, steps=100, restarts=30, alpha=0.004026263952255249, GAMA=False
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[1.73120165, 0.83928174, 0.49704099, 1.71206713, 0.23566002, 0.35842919,
+         2.83197880, 0.07346374, 2.72556472]], device='cuda:0')
+Total number of violation:  0
+Processing batch 1/1...
+  0%|          | 0/100 [00:00<?, ?it/s]  1%|          | 1/100 [00:00<00:10,  9.90it/s]  1%|          | 1/100 [00:00<00:10,  9.57it/s]
+pgd early stop
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[ 1.38036084,  0.52980000,  0.20683527,  1.37882376,  0.07909983,
+          0.08609122,  2.54475689, -0.29271132,  2.43554926]], device='cuda:0')
+Total number of violation:  1
+Attack finished in 0.3588 seconds.
+PGD attack succeeded!
+
+Checking and Saving Counterexample in check_and_save_cex
+
+verified_status unsafe-pgd
+verified_success True
+Result: unsafe-pgd in 0.9461 seconds
+
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% idx: 1, vnnlib ID: 1 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Finished vnnlib processing in 0.003844 seconds
+Attack parameters: initialization=uniform, steps=100, restarts=30, alpha=0.004026263952255249, GAMA=False
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[ 1.96066964,  0.06903172,  5.10655928,  5.51873016,  6.21966839,
+          6.66916132,  7.18584728,  7.54740429, -0.07028675]], device='cuda:0')
+Total number of violation:  1
+Clean input adversarial, attack skipped.
+
+Checking and Saving Counterexample in check_and_save_cex
+
+verified_status unsafe-pgd
+verified_success True
+Result: unsafe-pgd in 0.0392 seconds
+
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% idx: 2, vnnlib ID: 2 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Finished vnnlib processing in 0.003657 seconds
+Attack parameters: initialization=uniform, steps=100, restarts=30, alpha=0.004026263952255249, GAMA=False
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[0.95667052, 0.97090745, 3.84022045, 4.61900187, 4.90761375, 4.91238546,
+         7.78242874, 4.63470364, 0.77797031]], device='cuda:0')
+Total number of violation:  0
+Processing batch 1/1...
+  0%|          | 0/100 [00:00<?, ?it/s] 24%|██▍       | 24/100 [00:00<00:00, 235.61it/s] 48%|████▊     | 48/100 [00:00<00:00, 212.22it/s] 70%|███████   | 70/100 [00:00<00:00, 198.74it/s] 90%|█████████ | 90/100 [00:00<00:00, 188.55it/s]100%|██████████| 100/100 [00:00<00:00, 196.15it/s]
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[0.55255461, 0.46233940, 3.44887257, 4.26338577, 4.58110714, 4.53249168,
+         7.40779591, 4.22809124, 0.32036400]], device='cuda:0')
+Total number of violation:  0
+Attack finished in 0.5167 seconds.
+PGD attack failed
+verified_status unknown
+verified_success False
+Model: BoundedModule(
+  (/0): BoundInput(name=/0, inputs=[], perturbed=True)
+  (/1): BoundParams(name=/1, inputs=[], perturbed=False)
+  (/2): BoundParams(name=/2, inputs=[], perturbed=False)
+  (/3): BoundParams(name=/3, inputs=[], perturbed=False)
+  (/4): BoundParams(name=/4, inputs=[], perturbed=False)
+  (/5): BoundParams(name=/5, inputs=[], perturbed=False)
+  (/6): BoundParams(name=/6, inputs=[], perturbed=False)
+  (/7): BoundFlatten(name=/7, inputs=[/0], perturbed=True)
+  (/input): BoundLinear(name=/input, inputs=[/7, /1, /2], perturbed=True)
+  (/9): BoundRelu(name=/9, inputs=[/input], perturbed=True)
+  (/input-3): BoundLinear(name=/input-3, inputs=[/9, /3, /4], perturbed=True)
+  (/11): BoundRelu(name=/11, inputs=[/input-3], perturbed=True)
+  (/12): BoundLinear(name=/12, inputs=[/11, /5, /6], perturbed=True)
+)
+Original output in the first batch: tensor([[ 2.61738610,  2.58801103, -0.27955735, -1.03536463, -1.34826970,
+         -1.32793808, -4.20364857, -1.07198477,  3.59554791,  2.78524590]],
+       device='cuda:0')
+Split layers:
+Nonlinear functions:
+   BoundRelu(name=/9, inputs=[/input], perturbed=True)
+   BoundRelu(name=/11, inputs=[/input-3], perturbed=True)
+build batch [1/1]
+layer /9 using sparse-features alpha with shape [19]; unstable size 19; total size 128 ([1, 128])
+layer /9 start_node /input-3 using sparse-spec alpha [2, 6, 1, 19] with unstable size 5 total_size 64 output_shape torch.Size([64])
+layer /9 start_node /12 using full alpha [2, 9, 1, 19] with unstable size None total_size 9 output_shape 9
+layer /11 using sparse-features alpha with shape [5]; unstable size 5; total size 64 ([1, 64])
+layer /11 start_node /12 using full alpha [2, 9, 1, 5] with unstable size None total_size 9 output_shape 9
+Optimizable variables initialized.
+initial CROWN bounds (first 10 items): [0.42110908031463623, 0.3726407587528229, 3.3410024642944336, 4.154871463775635, 4.495352745056152, 4.418848037719727, 7.293965816497803, 4.120453834533691, 0.2601456046104431]
+Verified with initial CROWN!
+verified with init bound!
+Result: safe-incomplete in 0.7507 seconds
+
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% idx: 3, vnnlib ID: 3 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Finished vnnlib processing in 0.003972 seconds
+Attack parameters: initialization=uniform, steps=100, restarts=30, alpha=0.004026263952255249, GAMA=False
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[ 0.72928929,  0.71440649,  1.89726186,  1.99647546,  2.71464396,
+          4.73903704,  1.22183895, -0.41618431,  1.21505284]], device='cuda:0')
+Total number of violation:  1
+Clean input adversarial, attack skipped.
+
+Checking and Saving Counterexample in check_and_save_cex
+
+verified_status unsafe-pgd
+verified_success True
+Result: unsafe-pgd in 0.0385 seconds
+
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% idx: 4, vnnlib ID: 4 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Finished vnnlib processing in 0.003702 seconds
+Attack parameters: initialization=uniform, steps=100, restarts=30, alpha=0.004026263952255249, GAMA=False
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[ 4.32590771,  3.99416995,  1.05448055,  1.81470561, -1.45422292,
+          1.10127604,  2.65011883,  3.10383940,  4.58718777]], device='cuda:0')
+Total number of violation:  1
+Clean input adversarial, attack skipped.
+
+Checking and Saving Counterexample in check_and_save_cex
+
+verified_status unsafe-pgd
+verified_success True
+Result: unsafe-pgd in 0.0370 seconds
+
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% idx: 5, vnnlib ID: 5 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Finished vnnlib processing in 0.003674 seconds
+Attack parameters: initialization=uniform, steps=100, restarts=30, alpha=0.004026263952255249, GAMA=False
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[2.33054781, 3.03474760, 1.45620990, 0.90691996, 2.76144218, 1.29483926,
+         3.13881016, 6.22650242, 2.89745212]], device='cuda:0')
+Total number of violation:  0
+Processing batch 1/1...
+  0%|          | 0/100 [00:00<?, ?it/s] 21%|██        | 21/100 [00:00<00:00, 208.02it/s] 42%|████▏     | 42/100 [00:00<00:00, 205.09it/s] 63%|██████▎   | 63/100 [00:00<00:00, 201.89it/s] 84%|████████▍ | 84/100 [00:00<00:00, 199.96it/s]100%|██████████| 100/100 [00:00<00:00, 201.14it/s]
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[2.07087469, 2.65738678, 1.27203906, 0.66828406, 2.54470634, 1.03459156,
+         2.75190783, 5.89029217, 2.52752256]], device='cuda:0')
+Total number of violation:  0
+Attack finished in 0.5046 seconds.
+PGD attack failed
+verified_status unknown
+verified_success False
+Model: BoundedModule(
+  (/0): BoundInput(name=/0, inputs=[], perturbed=True)
+  (/1): BoundParams(name=/1, inputs=[], perturbed=False)
+  (/2): BoundParams(name=/2, inputs=[], perturbed=False)
+  (/3): BoundParams(name=/3, inputs=[], perturbed=False)
+  (/4): BoundParams(name=/4, inputs=[], perturbed=False)
+  (/5): BoundParams(name=/5, inputs=[], perturbed=False)
+  (/6): BoundParams(name=/6, inputs=[], perturbed=False)
+  (/7): BoundFlatten(name=/7, inputs=[/0], perturbed=True)
+  (/input): BoundLinear(name=/input, inputs=[/7, /1, /2], perturbed=True)
+  (/9): BoundRelu(name=/9, inputs=[/input], perturbed=True)
+  (/input-3): BoundLinear(name=/input-3, inputs=[/9, /3, /4], perturbed=True)
+  (/11): BoundRelu(name=/11, inputs=[/input-3], perturbed=True)
+  (/12): BoundLinear(name=/12, inputs=[/11, /5, /6], perturbed=True)
+)
+Original output in the first batch: tensor([[-0.36700833, -1.08193874,  0.49782723,  1.06045997, -0.81025481,
+          0.67540073,  1.94167709, -1.16659164, -4.25580406, -0.93159795]],
+       device='cuda:0')
+Split layers:
+Nonlinear functions:
+   BoundRelu(name=/9, inputs=[/input], perturbed=True)
+   BoundRelu(name=/11, inputs=[/input-3], perturbed=True)
+build batch [1/1]
+layer /9 using sparse-features alpha with shape [19]; unstable size 19; total size 128 ([1, 128])
+layer /9 start_node /input-3 using sparse-spec alpha [2, 9, 1, 19] with unstable size 8 total_size 64 output_shape torch.Size([64])
+layer /9 start_node /12 using full alpha [2, 9, 1, 19] with unstable size None total_size 9 output_shape 9
+layer /11 using sparse-features alpha with shape [8]; unstable size 8; total size 64 ([1, 64])
+layer /11 start_node /12 using full alpha [2, 9, 1, 8] with unstable size None total_size 9 output_shape 9
+Optimizable variables initialized.
+initial CROWN bounds (first 10 items): [1.9044276475906372, 2.5163424015045166, 1.1584439277648926, 0.6049384474754333, 2.4040424823760986, 0.9399598836898804, 2.639784574508667, 5.811010360717773, 2.4377639293670654]
+Verified with initial CROWN!
+verified with init bound!
+Result: safe-incomplete in 0.7423 seconds
+
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% idx: 6, vnnlib ID: 6 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Finished vnnlib processing in 0.003721 seconds
+Attack parameters: initialization=uniform, steps=100, restarts=30, alpha=0.004026263952255249, GAMA=False
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[ 2.37057972,  0.99749440, -0.90547717,  4.88232899, -0.22940552,
+          1.02379036,  2.35522294,  4.37556219,  1.87665224]], device='cuda:0')
+Total number of violation:  2
+Clean input adversarial, attack skipped.
+
+Checking and Saving Counterexample in check_and_save_cex
+
+verified_status unsafe-pgd
+verified_success True
+Result: unsafe-pgd in 0.0374 seconds
+
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% idx: 7, vnnlib ID: 7 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Finished vnnlib processing in 0.003666 seconds
+Attack parameters: initialization=uniform, steps=100, restarts=30, alpha=0.004026263952255249, GAMA=False
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[ 2.43395925,  4.86233139,  0.83664286,  1.72874618, -0.08796322,
+          1.59429109,  0.97481281,  4.04519367,  4.38913631]], device='cuda:0')
+Total number of violation:  1
+Clean input adversarial, attack skipped.
+
+Checking and Saving Counterexample in check_and_save_cex
+
+verified_status unsafe-pgd
+verified_success True
+Result: unsafe-pgd in 0.0358 seconds
+
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% idx: 8, vnnlib ID: 8 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Finished vnnlib processing in 0.003674 seconds
+Attack parameters: initialization=uniform, steps=100, restarts=30, alpha=0.004026263952255249, GAMA=False
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[ 2.16430640,  4.41464758,  0.88120371,  0.25145245, -0.12411582,
+          1.88215494,  1.80178428,  3.19422531,  4.90808725]], device='cuda:0')
+Total number of violation:  1
+Clean input adversarial, attack skipped.
+
+Checking and Saving Counterexample in check_and_save_cex
+
+verified_status unsafe-pgd
+verified_success True
+Result: unsafe-pgd in 0.0359 seconds
+
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% idx: 9, vnnlib ID: 9 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Finished vnnlib processing in 0.003666 seconds
+Attack parameters: initialization=uniform, steps=100, restarts=30, alpha=0.004026263952255249, GAMA=False
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[3.65341210, 4.79275036, 4.93466043, 6.83321762, 6.68393326, 5.26060343,
+         6.73911190, 3.27435064, 2.61092329]], device='cuda:0')
+Total number of violation:  0
+Processing batch 1/1...
+  0%|          | 0/100 [00:00<?, ?it/s] 22%|██▏       | 22/100 [00:00<00:00, 215.39it/s] 44%|████▍     | 44/100 [00:00<00:00, 192.85it/s] 64%|██████▍   | 64/100 [00:00<00:00, 195.86it/s] 84%|████████▍ | 84/100 [00:00<00:00, 196.75it/s]100%|██████████| 100/100 [00:00<00:00, 197.68it/s]
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[3.34363389, 4.34761524, 4.40774155, 6.40576839, 6.10430527, 4.71740150,
+         6.17508030, 2.73931670, 2.36777830]], device='cuda:0')
+Total number of violation:  0
+Attack finished in 0.5125 seconds.
+PGD attack failed
+verified_status unknown
+verified_success False
+Model: BoundedModule(
+  (/0): BoundInput(name=/0, inputs=[], perturbed=True)
+  (/1): BoundParams(name=/1, inputs=[], perturbed=False)
+  (/2): BoundParams(name=/2, inputs=[], perturbed=False)
+  (/3): BoundParams(name=/3, inputs=[], perturbed=False)
+  (/4): BoundParams(name=/4, inputs=[], perturbed=False)
+  (/5): BoundParams(name=/5, inputs=[], perturbed=False)
+  (/6): BoundParams(name=/6, inputs=[], perturbed=False)
+  (/7): BoundFlatten(name=/7, inputs=[/0], perturbed=True)
+  (/input): BoundLinear(name=/input, inputs=[/7, /1, /2], perturbed=True)
+  (/9): BoundRelu(name=/9, inputs=[/input], perturbed=True)
+  (/input-3): BoundLinear(name=/input-3, inputs=[/9, /3, /4], perturbed=True)
+  (/11): BoundRelu(name=/11, inputs=[/input-3], perturbed=True)
+  (/12): BoundLinear(name=/12, inputs=[/11, /5, /6], perturbed=True)
+)
+Original output in the first batch: tensor([[ 0.76317251,  4.41942644, -0.37837970, -0.53657371, -2.42410183,
+         -2.27907014, -0.86175525, -2.32415414,  1.16663146,  1.79503751]],
+       device='cuda:0')
+Split layers:
+Nonlinear functions:
+   BoundRelu(name=/9, inputs=[/input], perturbed=True)
+   BoundRelu(name=/11, inputs=[/input-3], perturbed=True)
+build batch [1/1]
+layer /9 using sparse-features alpha with shape [10]; unstable size 10; total size 128 ([1, 128])
+layer /9 start_node /input-3 using sparse-spec alpha [2, 10, 1, 10] with unstable size 9 total_size 64 output_shape torch.Size([64])
+layer /9 start_node /12 using full alpha [2, 9, 1, 10] with unstable size None total_size 9 output_shape 9
+layer /11 using sparse-features alpha with shape [9]; unstable size 9; total size 64 ([1, 64])
+layer /11 start_node /12 using full alpha [2, 9, 1, 9] with unstable size None total_size 9 output_shape 9
+Optimizable variables initialized.
+initial CROWN bounds (first 10 items): [3.273786783218384, 4.263911724090576, 4.322609901428223, 6.32113790512085, 5.980341911315918, 4.618319511413574, 6.063440322875977, 2.6721560955047607, 2.290170669555664]
+Verified with initial CROWN!
+verified with init bound!
+Result: safe-incomplete in 0.5941 seconds
+
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% idx: 10, vnnlib ID: 10 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Finished vnnlib processing in 0.003696 seconds
+Attack parameters: initialization=uniform, steps=100, restarts=30, alpha=0.004026263952255249, GAMA=False
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[ 3.28603148,  2.09927869,  1.54186392,  2.18620539,  2.47723007,
+          2.55315828,  3.95709610, -0.99653864,  3.68911195]], device='cuda:0')
+Total number of violation:  1
+Clean input adversarial, attack skipped.
+
+Checking and Saving Counterexample in check_and_save_cex
+
+verified_status unsafe-pgd
+verified_success True
+Result: unsafe-pgd in 0.0376 seconds
+
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% idx: 11, vnnlib ID: 11 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Finished vnnlib processing in 0.003668 seconds
+Attack parameters: initialization=uniform, steps=100, restarts=30, alpha=0.004026263952255249, GAMA=False
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[4.59320450, 0.42242575, 5.48405600, 4.91999292, 6.27704430, 6.84726715,
+         4.60695744, 6.27361917, 2.73550916]], device='cuda:0')
+Total number of violation:  0
+Processing batch 1/1...
+  0%|          | 0/100 [00:00<?, ?it/s] 22%|██▏       | 22/100 [00:00<00:00, 211.28it/s] 44%|████▍     | 44/100 [00:00<00:00, 203.04it/s] 65%|██████▌   | 65/100 [00:00<00:00, 200.93it/s] 86%|████████▌ | 86/100 [00:00<00:00, 200.47it/s]100%|██████████| 100/100 [00:00<00:00, 201.25it/s]
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[4.19262123, 0.11517239, 5.03832150, 4.45685816, 5.83073521, 6.34980917,
+         4.01660681, 5.66711330, 2.24505901]], device='cuda:0')
+Total number of violation:  0
+Attack finished in 0.5045 seconds.
+PGD attack failed
+verified_status unknown
+verified_success False
+Model: BoundedModule(
+  (/0): BoundInput(name=/0, inputs=[], perturbed=True)
+  (/1): BoundParams(name=/1, inputs=[], perturbed=False)
+  (/2): BoundParams(name=/2, inputs=[], perturbed=False)
+  (/3): BoundParams(name=/3, inputs=[], perturbed=False)
+  (/4): BoundParams(name=/4, inputs=[], perturbed=False)
+  (/5): BoundParams(name=/5, inputs=[], perturbed=False)
+  (/6): BoundParams(name=/6, inputs=[], perturbed=False)
+  (/7): BoundFlatten(name=/7, inputs=[/0], perturbed=True)
+  (/input): BoundLinear(name=/input, inputs=[/7, /1, /2], perturbed=True)
+  (/9): BoundRelu(name=/9, inputs=[/input], perturbed=True)
+  (/input-3): BoundLinear(name=/input-3, inputs=[/9, /3, /4], perturbed=True)
+  (/11): BoundRelu(name=/11, inputs=[/input-3], perturbed=True)
+  (/12): BoundLinear(name=/12, inputs=[/11, /5, /6], perturbed=True)
+)
+Original output in the first batch: tensor([[-1.00819385,  3.13004708, -1.92406702, -1.37020350, -2.71733046,
+         -3.29775500, -1.05027950, -2.71385574,  0.85417008,  3.54513979]],
+       device='cuda:0')
+Split layers:
+Nonlinear functions:
+   BoundRelu(name=/9, inputs=[/input], perturbed=True)
+   BoundRelu(name=/11, inputs=[/input-3], perturbed=True)
+build batch [1/1]
+layer /9 using sparse-features alpha with shape [13]; unstable size 13; total size 128 ([1, 128])
+layer /9 start_node /input-3 using sparse-spec alpha [2, 6, 1, 13] with unstable size 5 total_size 64 output_shape torch.Size([64])
+layer /9 start_node /12 using full alpha [2, 9, 1, 13] with unstable size None total_size 9 output_shape 9
+layer /11 using sparse-features alpha with shape [5]; unstable size 5; total size 64 ([1, 64])
+layer /11 start_node /12 using full alpha [2, 9, 1, 5] with unstable size None total_size 9 output_shape 9
+Optimizable variables initialized.
+initial CROWN bounds (first 10 items): [4.0799713134765625, 0.044564805924892426, 4.906159400939941, 4.312479496002197, 5.728341579437256, 6.214383125305176, 3.891932487487793, 5.570857048034668, 2.185309410095215]
+Verified with initial CROWN!
+verified with init bound!
+Result: safe-incomplete in 0.7624 seconds
+
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% idx: 12, vnnlib ID: 12 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Finished vnnlib processing in 0.003752 seconds
+Attack parameters: initialization=uniform, steps=100, restarts=30, alpha=0.004026263952255249, GAMA=False
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[ 2.51721478, -0.53193021,  0.78913194,  0.78954589,  2.25206852,
+          0.77030921,  1.17453837,  2.26312971,  0.70737666]], device='cuda:0')
+Total number of violation:  1
+Clean input adversarial, attack skipped.
+
+Checking and Saving Counterexample in check_and_save_cex
+
+verified_status unsafe-pgd
+verified_success True
+Result: unsafe-pgd in 0.0383 seconds
+
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% idx: 13, vnnlib ID: 13 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Finished vnnlib processing in 0.003690 seconds
+Attack parameters: initialization=uniform, steps=100, restarts=30, alpha=0.004026263952255249, GAMA=False
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[1.80364120, 3.78552675, 2.30557775, 2.99928927, 4.49317598, 2.84109330,
+         4.54924011, 5.12489128, 4.60869122]], device='cuda:0')
+Total number of violation:  0
+Processing batch 1/1...
+  0%|          | 0/100 [00:00<?, ?it/s] 22%|██▏       | 22/100 [00:00<00:00, 211.92it/s] 44%|████▍     | 44/100 [00:00<00:00, 203.71it/s] 65%|██████▌   | 65/100 [00:00<00:00, 199.98it/s] 86%|████████▌ | 86/100 [00:00<00:00, 199.47it/s]100%|██████████| 100/100 [00:00<00:00, 200.30it/s]
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[1.53023148, 3.29164219, 2.10599017, 2.77058983, 4.23846626, 2.59987879,
+         4.17203426, 4.69739342, 4.25256395]], device='cuda:0')
+Total number of violation:  0
+Attack finished in 0.5058 seconds.
+PGD attack failed
+verified_status unknown
+verified_success False
+Model: BoundedModule(
+  (/0): BoundInput(name=/0, inputs=[], perturbed=True)
+  (/1): BoundParams(name=/1, inputs=[], perturbed=False)
+  (/2): BoundParams(name=/2, inputs=[], perturbed=False)
+  (/3): BoundParams(name=/3, inputs=[], perturbed=False)
+  (/4): BoundParams(name=/4, inputs=[], perturbed=False)
+  (/5): BoundParams(name=/5, inputs=[], perturbed=False)
+  (/6): BoundParams(name=/6, inputs=[], perturbed=False)
+  (/7): BoundFlatten(name=/7, inputs=[/0], perturbed=True)
+  (/input): BoundLinear(name=/input, inputs=[/7, /1, /2], perturbed=True)
+  (/9): BoundRelu(name=/9, inputs=[/input], perturbed=True)
+  (/input-3): BoundLinear(name=/input-3, inputs=[/9, /3, /4], perturbed=True)
+  (/11): BoundRelu(name=/11, inputs=[/input-3], perturbed=True)
+  (/12): BoundLinear(name=/12, inputs=[/11, /5, /6], perturbed=True)
+)
+Original output in the first batch: tensor([[ 1.41613472, -0.54209423,  0.88531262,  0.23214321, -1.27782619,
+          0.40957460, -1.34191883,  3.24417686, -1.88201845, -1.38424885]],
+       device='cuda:0')
+Split layers:
+Nonlinear functions:
+   BoundRelu(name=/9, inputs=[/input], perturbed=True)
+   BoundRelu(name=/11, inputs=[/input-3], perturbed=True)
+build batch [1/1]
+layer /9 using sparse-features alpha with shape [8]; unstable size 8; total size 128 ([1, 128])
+layer /9 start_node /input-3 using sparse-spec alpha [2, 9, 1, 8] with unstable size 8 total_size 64 output_shape torch.Size([64])
+layer /9 start_node /12 using full alpha [2, 9, 1, 8] with unstable size None total_size 9 output_shape 9
+layer /11 using sparse-features alpha with shape [8]; unstable size 8; total size 64 ([1, 64])
+layer /11 start_node /12 using full alpha [2, 9, 1, 8] with unstable size None total_size 9 output_shape 9
+Optimizable variables initialized.
+initial CROWN bounds (first 10 items): [1.511048436164856, 3.2419731616973877, 2.0631747245788574, 2.736581563949585, 4.216833591461182, 2.558943510055542, 4.14787483215332, 4.64885950088501, 4.221181392669678]
+Verified with initial CROWN!
+verified with init bound!
+Result: safe-incomplete in 0.5912 seconds
+
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% idx: 14, vnnlib ID: 14 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Finished vnnlib processing in 0.003781 seconds
+Attack parameters: initialization=uniform, steps=100, restarts=30, alpha=0.004026263952255249, GAMA=False
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[3.52996564, 0.27966309, 2.33874989, 3.00798225, 4.03524780, 4.03869247,
+         4.15729475, 2.31217313, 4.36579990]], device='cuda:0')
+Total number of violation:  0
+Processing batch 1/1...
+  0%|          | 0/100 [00:00<?, ?it/s]  1%|          | 1/100 [00:00<00:00, 110.34it/s]
+pgd early stop
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[ 3.17630005, -0.03213811,  1.97541380,  2.62406921,  3.53294492,
+          3.56301498,  3.63061810,  1.67976129,  3.92153549]], device='cuda:0')
+Total number of violation:  1
+Attack finished in 0.0142 seconds.
+PGD attack succeeded!
+
+Checking and Saving Counterexample in check_and_save_cex
+
+verified_status unsafe-pgd
+verified_success True
+Result: unsafe-pgd in 0.0498 seconds
+
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% idx: 15, vnnlib ID: 15 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Finished vnnlib processing in 0.003846 seconds
+Attack parameters: initialization=uniform, steps=100, restarts=30, alpha=0.004026263952255249, GAMA=False
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[4.54053307, 5.29043913, 4.51340008, 3.83742046, 3.42479229, 3.39990139,
+         5.14419413, 4.82038403, 5.61534214]], device='cuda:0')
+Total number of violation:  0
+Processing batch 1/1...
+  0%|          | 0/100 [00:00<?, ?it/s] 22%|██▏       | 22/100 [00:00<00:00, 211.12it/s] 44%|████▍     | 44/100 [00:00<00:00, 203.60it/s] 65%|██████▌   | 65/100 [00:00<00:00, 201.51it/s] 86%|████████▌ | 86/100 [00:00<00:00, 200.45it/s]100%|██████████| 100/100 [00:00<00:00, 201.61it/s]
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[4.15277481, 4.98406315, 4.00411510, 3.44956684, 2.94734144, 2.90649128,
+         4.67731094, 4.30596304, 5.25893307]], device='cuda:0')
+Total number of violation:  0
+Attack finished in 0.5026 seconds.
+PGD attack failed
+verified_status unknown
+verified_success False
+Model: BoundedModule(
+  (/0): BoundInput(name=/0, inputs=[], perturbed=True)
+  (/1): BoundParams(name=/1, inputs=[], perturbed=False)
+  (/2): BoundParams(name=/2, inputs=[], perturbed=False)
+  (/3): BoundParams(name=/3, inputs=[], perturbed=False)
+  (/4): BoundParams(name=/4, inputs=[], perturbed=False)
+  (/5): BoundParams(name=/5, inputs=[], perturbed=False)
+  (/6): BoundParams(name=/6, inputs=[], perturbed=False)
+  (/7): BoundFlatten(name=/7, inputs=[/0], perturbed=True)
+  (/input): BoundLinear(name=/input, inputs=[/7, /1, /2], perturbed=True)
+  (/9): BoundRelu(name=/9, inputs=[/input], perturbed=True)
+  (/input-3): BoundLinear(name=/input-3, inputs=[/9, /3, /4], perturbed=True)
+  (/11): BoundRelu(name=/11, inputs=[/input-3], perturbed=True)
+  (/12): BoundLinear(name=/12, inputs=[/11, /5, /6], perturbed=True)
+)
+Original output in the first batch: tensor([[-1.09245026, -1.82367587, -1.07842505, -0.39073491,  0.00641859,
+          0.04765385, -1.70446861, -1.38251889,  3.49461341, -2.16621494]],
+       device='cuda:0')
+Split layers:
+Nonlinear functions:
+   BoundRelu(name=/9, inputs=[/input], perturbed=True)
+   BoundRelu(name=/11, inputs=[/input-3], perturbed=True)
+build batch [1/1]
+layer /9 using sparse-features alpha with shape [13]; unstable size 13; total size 128 ([1, 128])
+layer /9 start_node /input-3 using sparse-spec alpha [2, 10, 1, 13] with unstable size 9 total_size 64 output_shape torch.Size([64])
+layer /9 start_node /12 using full alpha [2, 9, 1, 13] with unstable size None total_size 9 output_shape 9
+layer /11 using sparse-features alpha with shape [9]; unstable size 9; total size 64 ([1, 64])
+layer /11 start_node /12 using full alpha [2, 9, 1, 9] with unstable size None total_size 9 output_shape 9
+Optimizable variables initialized.
+initial CROWN bounds (first 10 items): [4.023035526275635, 4.851690769195557, 3.8783366680145264, 3.3364007472991943, 2.846670627593994, 2.767711639404297, 4.532506465911865, 4.191400051116943, 5.144988536834717]
+Verified with initial CROWN!
+verified with init bound!
+Result: safe-incomplete in 0.5835 seconds
+
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% idx: 16, vnnlib ID: 16 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Finished vnnlib processing in 0.005387 seconds
+Attack parameters: initialization=uniform, steps=100, restarts=30, alpha=0.004026263952255249, GAMA=False
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[5.39602518, 4.72802591, 4.28435183, 1.26227236, 5.84886837, 5.71421814,
+         1.53481305, 6.24801254, 4.40069532]], device='cuda:0')
+Total number of violation:  0
+Processing batch 1/1...
+  0%|          | 0/100 [00:00<?, ?it/s] 22%|██▏       | 22/100 [00:00<00:00, 214.42it/s] 44%|████▍     | 44/100 [00:00<00:00, 205.37it/s] 65%|██████▌   | 65/100 [00:00<00:00, 202.14it/s] 86%|████████▌ | 86/100 [00:00<00:00, 192.58it/s]100%|██████████| 100/100 [00:00<00:00, 196.98it/s]
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[4.99706554, 4.38458538, 4.04469490, 1.12145185, 5.61719751, 5.39798117,
+         1.19592452, 5.83340740, 4.09579611]], device='cuda:0')
+Total number of violation:  0
+Attack finished in 0.5146 seconds.
+PGD attack failed
+verified_status unknown
+verified_success False
+Model: BoundedModule(
+  (/0): BoundInput(name=/0, inputs=[], perturbed=True)
+  (/1): BoundParams(name=/1, inputs=[], perturbed=False)
+  (/2): BoundParams(name=/2, inputs=[], perturbed=False)
+  (/3): BoundParams(name=/3, inputs=[], perturbed=False)
+  (/4): BoundParams(name=/4, inputs=[], perturbed=False)
+  (/5): BoundParams(name=/5, inputs=[], perturbed=False)
+  (/6): BoundParams(name=/6, inputs=[], perturbed=False)
+  (/7): BoundFlatten(name=/7, inputs=[/0], perturbed=True)
+  (/input): BoundLinear(name=/input, inputs=[/7, /1, /2], perturbed=True)
+  (/9): BoundRelu(name=/9, inputs=[/input], perturbed=True)
+  (/input-3): BoundLinear(name=/input-3, inputs=[/9, /3, /4], perturbed=True)
+  (/11): BoundRelu(name=/11, inputs=[/input-3], perturbed=True)
+  (/12): BoundLinear(name=/12, inputs=[/11, /5, /6], perturbed=True)
+)
+Original output in the first batch: tensor([[-1.89024603, -1.23927605, -0.79463196,  2.24745083, -2.34081841,
+          3.51020885, -2.20955515,  1.95873654, -2.71553850, -0.92234820]],
+       device='cuda:0')
+Split layers:
+Nonlinear functions:
+   BoundRelu(name=/9, inputs=[/input], perturbed=True)
+   BoundRelu(name=/11, inputs=[/input-3], perturbed=True)
+build batch [1/1]
+layer /9 using sparse-features alpha with shape [11]; unstable size 11; total size 128 ([1, 128])
+layer /9 start_node /input-3 using sparse-spec alpha [2, 4, 1, 11] with unstable size 3 total_size 64 output_shape torch.Size([64])
+layer /9 start_node /12 using full alpha [2, 9, 1, 11] with unstable size None total_size 9 output_shape 9
+layer /11 using sparse-features alpha with shape [3]; unstable size 3; total size 64 ([1, 64])
+layer /11 start_node /12 using full alpha [2, 9, 1, 3] with unstable size None total_size 9 output_shape 9
+Optimizable variables initialized.
+initial CROWN bounds (first 10 items): [4.957067012786865, 4.349020481109619, 4.0179877281188965, 1.1048040390014648, 5.5725507736206055, 5.358634948730469, 1.1301840543746948, 5.801110744476318, 4.059854507446289]
+Verified with initial CROWN!
+verified with init bound!
+Result: safe-incomplete in 0.5993 seconds
+
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% idx: 17, vnnlib ID: 17 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Finished vnnlib processing in 0.003729 seconds
+Attack parameters: initialization=uniform, steps=100, restarts=30, alpha=0.004026263952255249, GAMA=False
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[-0.34518477, -0.19700897,  0.41810575, -0.07456123, -0.01323175,
+          0.83128214,  0.58036262,  1.68953669, -1.38649797]], device='cuda:0')
+Total number of violation:  5
+Clean input adversarial, attack skipped.
+
+Checking and Saving Counterexample in check_and_save_cex
+
+verified_status unsafe-pgd
+verified_success True
+Result: unsafe-pgd in 0.0392 seconds
+
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% idx: 18, vnnlib ID: 18 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Finished vnnlib processing in 0.003678 seconds
+Attack parameters: initialization=uniform, steps=100, restarts=30, alpha=0.004026263952255249, GAMA=False
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[3.41413426, 4.74929047, 8.97032738, 7.33244848, 7.32527685, 9.85870075,
+         7.28950310, 9.59339523, 5.82680130]], device='cuda:0')
+Total number of violation:  0
+Processing batch 1/1...
+  0%|          | 0/100 [00:00<?, ?it/s] 19%|█▉        | 19/100 [00:00<00:00, 181.25it/s] 38%|███▊      | 38/100 [00:00<00:00, 167.05it/s] 57%|█████▋    | 57/100 [00:00<00:00, 174.25it/s] 77%|███████▋  | 77/100 [00:00<00:00, 183.06it/s] 97%|█████████▋| 97/100 [00:00<00:00, 188.79it/s]100%|██████████| 100/100 [00:00<00:00, 183.62it/s]
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[3.02326846, 4.20169544, 8.58638382, 7.04269552, 7.02098751, 9.52781773,
+         6.89897490, 9.13754940, 5.40219355]], device='cuda:0')
+Total number of violation:  0
+Attack finished in 0.5518 seconds.
+PGD attack failed
+verified_status unknown
+verified_success False
+Model: BoundedModule(
+  (/0): BoundInput(name=/0, inputs=[], perturbed=True)
+  (/1): BoundParams(name=/1, inputs=[], perturbed=False)
+  (/2): BoundParams(name=/2, inputs=[], perturbed=False)
+  (/3): BoundParams(name=/3, inputs=[], perturbed=False)
+  (/4): BoundParams(name=/4, inputs=[], perturbed=False)
+  (/5): BoundParams(name=/5, inputs=[], perturbed=False)
+  (/6): BoundParams(name=/6, inputs=[], perturbed=False)
+  (/7): BoundFlatten(name=/7, inputs=[/0], perturbed=True)
+  (/input): BoundLinear(name=/input, inputs=[/7, /1, /2], perturbed=True)
+  (/9): BoundRelu(name=/9, inputs=[/input], perturbed=True)
+  (/input-3): BoundLinear(name=/input-3, inputs=[/9, /3, /4], perturbed=True)
+  (/11): BoundRelu(name=/11, inputs=[/input-3], perturbed=True)
+  (/12): BoundLinear(name=/12, inputs=[/11, /5, /6], perturbed=True)
+)
+Original output in the first batch: tensor([[ 2.41993952e+00,  1.07026553e+00, -3.14878464e+00, -1.50851405e+00,
+         -1.50110567e+00, -4.03751326e+00, -1.46501505e+00, -3.77493954e+00,
+          5.85149574e+00, -4.06606495e-03]], device='cuda:0')
+Split layers:
+Nonlinear functions:
+   BoundRelu(name=/9, inputs=[/input], perturbed=True)
+   BoundRelu(name=/11, inputs=[/input-3], perturbed=True)
+build batch [1/1]
+layer /9 using sparse-features alpha with shape [12]; unstable size 12; total size 128 ([1, 128])
+layer /9 start_node /input-3 using sparse-spec alpha [2, 8, 1, 12] with unstable size 7 total_size 64 output_shape torch.Size([64])
+layer /9 start_node /12 using full alpha [2, 9, 1, 12] with unstable size None total_size 9 output_shape 9
+layer /11 using sparse-features alpha with shape [7]; unstable size 7; total size 64 ([1, 64])
+layer /11 start_node /12 using full alpha [2, 9, 1, 7] with unstable size None total_size 9 output_shape 9
+Optimizable variables initialized.
+initial CROWN bounds (first 10 items): [2.9674034118652344, 4.116474151611328, 8.524324417114258, 6.966379165649414, 6.961822986602783, 9.402935028076172, 6.84109354019165, 9.022130966186523, 5.306976318359375]
+Verified with initial CROWN!
+verified with init bound!
+Result: safe-incomplete in 0.7892 seconds
+
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% idx: 19, vnnlib ID: 19 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Finished vnnlib processing in 0.003695 seconds
+Attack parameters: initialization=uniform, steps=100, restarts=30, alpha=0.004026263952255249, GAMA=False
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[3.16925859, 2.60500145, 2.51977682, 1.04225230, 2.96555710, 0.98579383,
+         0.13199389, 5.25953531, 1.71206892]], device='cuda:0')
+Total number of violation:  0
+Processing batch 1/1...
+  0%|          | 0/100 [00:00<?, ?it/s]  1%|          | 1/100 [00:00<00:00, 116.28it/s]
+pgd early stop
+PGD attack margin (first 2 examples and 10 specs):
+ tensor([[ 2.71483588,  2.04589200,  2.16240120,  0.74752349,  2.54551601,
+          0.61886382, -0.48989725,  4.73101902,  1.19388616]], device='cuda:0')
+Total number of violation:  1
+Attack finished in 0.0136 seconds.
+PGD attack succeeded!
+
+Checking and Saving Counterexample in check_and_save_cex
+
+verified_status unsafe-pgd
+verified_success True
+Result: unsafe-pgd in 0.0493 seconds
+############# Summary #############
+Final verified acc: 40.0% (total 20 examples)
+Problem instances count: 20 , total verified (safe/unsat): 8 , total falsified (unsafe/sat): 12 , timeout: 0
+mean time for ALL instances (total 20):0.3398415058376089, max time: 0.9460680484771729
+mean time for verified SAFE instances(total 8): 0.6766042411327362, max time: 0.7892494201660156
+mean time for verified (SAFE + UNSAFE) instances (total 20): 0.3398416757583618, max time: 0.9460680484771729
+mean time for verified UNSAFE instances (total 12): 0.11533329884211223, max time: 0.9460680484771729
+unsafe-pgd (total 12), index: [0, 1, 3, 4, 6, 7, 8, 10, 12, 14, 17, 19]
+safe-incomplete (total 8), index: [2, 5, 9, 11, 13, 15, 16, 18]
