@@ -1,0 +1,35 @@
+model:
+  name: custom_cifar_mlp
+  path: models/custom_cifar_mlp/custom_cifar_mlp.pth
+
+data:
+  dataset: CIFAR
+  mean: [0.4914, 0.4822, 0.4465]
+  std: [0.2471, 0.2435, 0.2616]
+  start: 0
+  end: 20
+
+specification:
+  norm: .inf
+  epsilon: 0.00392156862745098
+
+attack:
+  pgd_steps: 100
+  pgd_restarts: 30
+
+solver:
+  batch_size: 2048
+  alpha-crown:
+    iteration: 100
+    lr_alpha: 0.1
+  beta-crown:
+    lr_alpha: 0.01
+    lr_beta: 0.05
+    iteration: 20
+
+bab:
+  timeout: 60
+  branching:
+    reduceop: min
+    method: kfsb
+    candidates: 3
