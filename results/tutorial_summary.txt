@@ -1,0 +1,30 @@
+layer /29 start_node /40 using sparse-spec alpha [2, 36, 1, 254] with unstable size 35 total_size 100 output_shape torch.Size([100])
+layer /29 start_node /42 using full alpha [2, 9, 1, 254] with unstable size None total_size 9 output_shape 9
+layer /41 using sparse-features alpha with shape [35]; unstable size 35; total size 100 ([1, 100])
+layer /41 start_node /42 using full alpha [2, 9, 1, 35] with unstable size None total_size 9 output_shape 9
+Optimizable variables initialized.
+initial CROWN bounds (first 10 items): [0.9506447315216064, 2.9495153427124023, 1.0084338188171387, 0.974886417388916, 1.4923076629638672, 1.4772377014160156, 2.639956474304199, 2.6675140857696533, -0.00026619434356689453]
+prune_after_crown optimization in use
+  original spec size = torch.Size([1, 9])
+  pruned spec size = torch.Size([1, 1])
+Using alpha-CROWN to initialize bounds.
+
+all verified at 1th iter
+best_l after optimization: 0.04818987846374512
+alpha/beta optimization time: 0.1794414520263672
+initial alpha-crown bounds (first 10 items): [0.04818987846374512]
+Global lower bound: 0.04818987846374512
+verified with init bound!
+Result: safe-incomplete in 1.3355 seconds
+############# Summary #############
+Final verified acc: 50.0% (total 100 examples)
+Problem instances count: 100 , total verified (safe/unsat): 50 , total falsified (unsafe/sat): 40 , timeout: 10
+mean time for ALL instances (total 100):17.12827524563805, max time: 132.4845802783966
+mean time for verified SAFE instances(total 50): 8.871590056419372, max time: 49.993494272232056
+mean time for verified (SAFE + UNSAFE) instances (total 90): 4.979507438341776, max time: 49.993494272232056
+mean time for verified SAFE + TIMEOUT instances (total 60): 28.47085882027944, max time: 132.4845802783966 
+mean time for verified UNSAFE instances (total 40): 0.11440416574478149, max time: 1.0072126388549805
+unsafe-pgd (total 40), index: [0, 7, 8, 12, 18, 22, 24, 27, 31, 33, 35, 40, 42, 46, 47, 48, 49, 51, 52, 53, 56, 57, 58, 59, 61, 62, 63, 65, 67, 68, 69, 70, 74, 76, 78, 81, 83, 85, 87, 91]
+safe (total 22), index: [1, 2, 3, 5, 9, 11, 17, 20, 25, 28, 38, 55, 71, 72, 77, 80, 86, 89, 93, 94, 96, 97]
+safe-incomplete (total 28), index: [4, 6, 10, 13, 15, 16, 19, 21, 23, 29, 34, 37, 39, 41, 44, 45, 50, 54, 60, 73, 75, 79, 82, 84, 90, 92, 98, 99]
+unknown (total 10), index: [14, 26, 30, 32, 36, 43, 64, 66, 88, 95]
